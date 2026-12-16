@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- SEO local -->
+  <title>Contador em Dourados | LP Contabilidade Digital – MEI, Simples Nacional e prestadores de serviço</title>
+  <meta name="description"
+    content="Contador em Dourados, MS, com atendimento 100% digital pelo WhatsApp. Abertura de empresa, troca de contador, Simples Nacional, folha, IRPF e regularização de MEI.">
+  <meta name="theme-color" content="#0F2744">
+  <link rel="icon" href="./img/Logo sem circulo marelo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Link para o CSS externo -->
+  <link rel="stylesheet" href="style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AccountingService",
+    "name": "LP Contabilidade Digital",
+    "telephone": "+55 67 99234-4861",
+    "email": "lp.contabilidade@lpcontabilidade.com.br",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Dourados",
+      "addressRegion": "MS",
+      "addressCountry": "BR"
+    },
+    "areaServed": "Dourados, MS"
+  }
+  </script>
+</head>
+
+<body>
+
+  <div class="bg" aria-hidden="true"></div>
+  <canvas id="bg-lines" aria-hidden="true"></canvas>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap header-in">
+      <a href="#topo" aria-label="LP Contabilidade Digital – início">
+        <img src="./img/Card vertical logomarca Azul fundex.png" alt="LP Contabilidade Digital">
+      </a>
+      <nav aria-label="Principal">
+        <a href="#servicos">Serviços</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contador">Contador</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a class="btn btn-sm"
+        href="https://wa.me/5567992344861?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20falar%20com%20o%20contador."
+        target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+    <div class="sp" aria-hidden="true"></div>
+  </header>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="escuro hero" id="topo">
+      <div class="wrap hero-grid">
+        <div class="stagger">
+          <span class="tag">Atendimento 100% digital</span>
+          <h1>Contador em Dourados para quem presta serviço</h1>
+          <p class="lead">Contabilidade para MEI, prestadores de serviço e empresas do Simples Nacional, com
+            organização, prazo em dia e conversa direta pelo WhatsApp.</p>
+          <div class="card-precisao">
+            <h3>Você fala direto com o contador</h3>
+            <p>Sem fila e sem intermediário: tire dúvidas e acompanhe tudo pelo WhatsApp.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn"
+              href="https://wa.me/5567992344861?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20falar%20com%20o%20contador."
+              target="_blank" rel="noopener">Falar no WhatsApp</a>
+            <a class="btn btn-ghost" href="#servicos">Ver serviços</a>
+          </div>
+          <p class="crc-linha">Luan Pedro Xavier da Costa · CRC MS-016530/O</p>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="sway">
+            <div class="stage-inner" id="stage">
+              <div class="plate p2"></div>
+              <div class="plate"></div>
+              <div class="seal"><img src="./img/Logo.png" alt=""></div>
+              <div class="chip c1"><svg viewBox="0 0 24 24">
+                  <path d="M5 12l5 5 9-10" />
+                </svg>Prazos acompanhados</div>
+              <div class="chip c2"><svg viewBox="0 0 24 24">
+                  <path d="M5 12l5 5 9-10" />
+                </svg>Tudo digital</div>
+              <div class="chip c3"><svg viewBox="0 0 24 24">
+                  <path d="M5 12l5 5 9-10" />
+                </svg>Contato direto</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Indicador inicial de scroll -->
+      <div class="scroll-cue" aria-hidden="true">
+        <span>Role para explorar</span>
+        <i class="scroll-line"></i>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section class="claro" id="para-quem">
+      <div class="para-sticky">
+        <div class="wrap">
+          <div class="sec-head" id="para-head">
+            <h2 id="para-title">Para quem é a LP Contabilidade Digital</h2>
+            <p id="para-sub">Atendemos quem tem negócio pequeno e quer a contabilidade em dia, sem complicação. Clique no seu perfil para ver como ajudamos:</p>
+          </div>
+          <ul class="publicos" id="para-publicos">
+            <li>
+              <button type="button" class="mini" data-publico="mei" aria-expanded="false">
+                <span>MEI</span>
+                <i class="mini-ico" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="mini" data-publico="servicos" aria-expanded="false">
+                <span>Prestadores de serviço</span>
+                <i class="mini-ico" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="mini" data-publico="comercio" aria-expanded="false">
+                <span>Comércio</span>
+                <i class="mini-ico" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="mini" data-publico="saude" aria-expanded="false">
+                <span>Médicos e dentistas</span>
+                <i class="mini-ico" aria-hidden="true"></i>
+              </button>
+            </li>
+            <li>
+              <button type="button" class="mini" data-publico="abrir" aria-expanded="false">
+                <span>Quem quer abrir empresa</span>
+                <i class="mini-ico" aria-hidden="true"></i>
+              </button>
+            </li>
+          </ul>
+
+          <!-- Painel expansível ao clicar no card -->
+          <div class="publico-drawer" id="publico-drawer" aria-live="polite">
+            <div class="publico-drawer-in">
+              <div class="publico-card" id="publico-card">
+                <div class="publico-texto">
+                  <span class="publico-kicker" id="pub-kicker"></span>
+                  <h3 id="pub-titulo"></h3>
+                  <p id="pub-desc"></p>
+                </div>
+                <div class="publico-acao">
+                  <a class="btn btn-sm" id="pub-cta" href="https://wa.me/5567992344861" target="_blank" rel="noopener">Falar com o contador</a>
+                  <button type="button" class="publico-fechar" id="pub-fechar" aria-label="Fechar detalhes">Fechar</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section class="escuro" id="servicos">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Serviços de contabilidade em Dourados</h2>
+          <p>Do primeiro CNPJ à rotina mensal, tudo organizado em um só lugar.</p>
+        </div>
+        <div class="grid servicos">
+          <div class="reveal" style="--d:0">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M4 20V6l8-3 8 3v14M4 20h16M9 20v-5h6v5M8 9h2M14 9h2M8 12h2M14 12h2" />
+              </svg>
+              <h3>Abertura de empresa</h3>
+              <p>Do registro ao CNPJ ativo, com orientação sobre o enquadramento certo para o seu negócio.</p>
+            </article>
+          </div>
+          <div class="reveal" style="--d:1">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M4 8h13l-3-3M20 16H7l3 3" />
+              </svg>
+              <h3>Troca de contador</h3>
+              <p>Cuidamos da migração para você não ficar com documentos soltos nem prazos perdidos.</p>
+            </article>
+          </div>
+          <div class="reveal" style="--d:2">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h6M9 16h6" />
+              </svg>
+              <h3>Simples Nacional</h3>
+              <p>Apuração mensal e obrigações em dia, com clareza sobre o que está sendo pago.</p>
+            </article>
+          </div>
+          <div class="reveal" style="--d:3">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <circle cx="9" cy="8" r="3" />
+                <path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 010 6M18 14c2 .8 3 2.8 3 6" />
+              </svg>
+              <h3>Folha e pró-labore</h3>
+              <p>Folha de pagamento, pró-labore e eSocial organizados todo mês.</p>
+            </article>
+          </div>
+          <div class="reveal" style="--d:4">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <rect x="5" y="3" width="14" height="18" rx="2" />
+                <path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2" />
+              </svg>
+              <h3>Imposto de Renda Pessoa Física</h3>
+              <p>Declaração feita com atenção aos detalhes e entregue dentro do prazo.</p>
+            </article>
+          </div>
+          <div class="reveal" style="--d:5">
+            <article class="card" data-tilt="7">
+              <svg class="ico" viewBox="0 0 24 24">
+                <path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6z" />
+                <path d="M9 12l2 2 4-4" />
+              </svg>
+              <h3>Regularização de MEI</h3>
+              <p>Pendências, declaração anual e situação do CNPJ colocadas em ordem.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA -->
+    <section class="branco" id="como-funciona">
+      <div class="como-sticky">
+        <div class="wrap">
+          <div class="sec-head" id="como-head">
+            <h2 id="como-title">Como funciona</h2>
+            <p id="como-sub">Um caminho simples, do primeiro contato ao acompanhamento mensal.</p>
+          </div>
+          <ol class="passos" id="como-passos">
+            <li><strong>Você chama no WhatsApp</strong><span>Conta rapidamente o que precisa.</span></li>
+            <li><strong>Diagnóstico</strong><span>Entendemos a situação atual do seu negócio.</span></li>
+            <li><strong>Migração</strong><span>Cuidamos da troca ou da abertura, sem você precisar ir ao escritório.</span></li>
+            <li><strong>Acompanhamento mensal</strong><span>Rotina digital, prazos em dia e contato direto.</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUEM É O CONTADOR -->
+    <section class="escuro" id="contador">
+      <div class="wrap contador">
+        <div class="foto-wrap reveal">
+          <div class="foto" data-tilt="9">
+            <img src="./img/Retrato Formal em Poltrona Vintage.png" alt="Luan Pedro Xavier da Costa, contador">
+          </div>
+        </div>
+        <div>
+          <div class="sec-head reveal" style="--d:1">
+            <h2>Quem cuida da sua contabilidade</h2>
+          </div>
+          <p class="reveal" style="--d:2">Fundador da LP Contabilidade Digital, atua com foco em unir rigor técnico,
+            tecnologia e comunicação simples para prestadores de serviço, MEIs e empresas do Simples Nacional. Com base
+            em Dourados/MS e estrutura 100% digital, o escritório acompanha de perto o dia a dia de cada cliente
+            garantindo organização fiscal, prazos cumpridos e preparo real para as mudanças da Reforma Tributária.</p>
+          <div class="card-precisao reveal" style="--d:3">
+            <h3>Luan Pedro Xavier da Costa</h3>
+            <p>Contador · CRC MS-016530/O</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="claro" id="faq">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Perguntas frequentes</h2>
+        </div>
+        <div class="faq">
+          <div class="faq-item reveal" style="--d:0">
+            <button class="faq-q" id="q1" aria-expanded="false" aria-controls="a1"><span>Qual é o melhor regime
+                tributário para prestadores de serviço?</span><i class="plus" aria-hidden="true"></i></button>
+            <div class="faq-a" id="a1" role="region" aria-labelledby="q1">
+              <div>
+                <p>Depende do seu faturamento e da sua atividade. O Simples Nacional costuma ser a porta de entrada,
+                  inclusive usando o Fator R para reduzir a alíquota, mas conforme o faturamento cresce, o custo de
+                  manter esse benefício pode fazer com que migrar para o Lucro Presumido fique mais barato.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal" style="--d:1">
+            <button class="faq-q" id="q2" aria-expanded="false" aria-controls="a2"><span>Como pagar menos impostos na
+                prestação de serviços?</span><i class="plus" aria-hidden="true"></i></button>
+            <div class="faq-a" id="a2" role="region" aria-labelledby="q2">
+              <div>
+                <p>Com planejamento tributário dentro da lei: escolhendo os CNAEs corretos, calculando o pró-labore
+                  ideal para o Fator R e identificando o momento certo de sair do Simples para o Lucro Presumido sempre
+                  com segurança perante a Receita.</p>
+              </div>
+            </div>
+          </div>
+          <div class="faq-item reveal" style="--d:2">
+            <button class="faq-q" id="q3" aria-expanded="false" aria-controls="a3"><span>Quanto vou pagar de imposto por
+                mês?</span><i class="plus" aria-hidden="true"></i></button>
+            <div class="faq-a" id="a3" role="region" aria-labelledby="q3">
+              <div>
+                <p>Varia conforme seu faturamento, atividade e o ISS da sua cidade. No Simples Nacional, começa em 6%
+                  (Anexo III / Fator R) ou 15,5% (Anexo V). No Lucro Presumido, fica entre 13,33% e 16,33%. Fazemos uma
+                  simulação rápida para mostrar a opção mais econômica para você.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA FINAL -->
+    <section class="escuro cta-final">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <h2>Vamos conversar sobre a contabilidade do seu negócio?</h2>
+          <p>Chame no WhatsApp e conte o que você precisa. O contador responde direto.</p>
+        </div>
+        <div class="reveal" style="--d:2">
+          <a class="btn"
+            href="https://wa.me/5567992344861?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20falar%20com%20o%20contador."
+            target="_blank" rel="noopener">Falar no WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="wrap">
+      <div class="grid">
+        <div>
+          <img src="./img/Card vertical logomarca.png" alt="Selo LP Contabilidade Digital">
+        </div>
+        <div>
+          <h3>Contato</h3>
+          <p class="contato-item">
+            <svg class="footer-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+            </svg>
+            <span>WhatsApp: <a href="https://wa.me/5567992344861" target="_blank" rel="noopener">(67) 99234-4861</a></span>
+          </p>
+          <p class="contato-item footer-email">
+            <svg class="footer-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <span>E-mail: <a href="mailto:lp.contabilidade@lpcontabilidade.com.br?subject=Contato%20pelo%20site%20-%20LP%20Contabilidade%20Digital">lp.contabilidade@lpcontabilidade.com.br</a></span>
+          </p>
+          <p class="contato-item">
+            <svg class="footer-ico" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram: <a href="https://www.instagram.com/lpcontabilidadedigital/" target="_blank" rel="noopener">@lpcontabilidadedigital</a></span>
+          </p>
+        </div>
+        <div>
+          <h3>Responsável técnico</h3>
+          <p>Luan Pedro Xavier da Costa</p>
+          <p>Contador · CRC MS-016530/O</p>
+          <p><a href="#">Início</a></p>
+        </div>
+      </div>
+      <p class="legal">© 2026 LP Contabilidade Digital. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <a class="btn zap-fixo"
+    href="https://wa.me/5567992344861?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20quero%20falar%20com%20o%20contador."
+    target="_blank" rel="noopener" aria-label="Falar no WhatsApp">WhatsApp</a>
+
+  <!-- Link para o JavaScript externo -->
+  <script src="./script.js"></script>
+</body>
+
+</html>

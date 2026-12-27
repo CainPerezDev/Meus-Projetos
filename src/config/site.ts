@@ -12,7 +12,7 @@ export const SITE = {
 
   // Endereço da página depois de publicada, por exemplo 'https://seunome.github.io/portfolio/'.
   // Sem ele, o link enviado no WhatsApp aparece sem imagem.
-  endereco: null as string | null,
+  endereco: 'https://cainperezdev.github.io/Meus-Projetos/' as string | null,
 
   // Coloque a foto em public/ e escreva o caminho, por exemplo './foto.webp'. Sem foto, a seção mostra só o texto.
   foto: null as string | null,

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Nome virando orb, por DEV PEREZ</title>
+<style>body{margin:0;background:#08040f;overflow:hidden;cursor:pointer}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas></canvas>
+<script>
+// Toque na tela: o nome vira orb. Toque de novo e ele volta.
+// Coloque o seu nome aqui e mude os números:
+const NOME = 'SEU NOME'
+const PASSO = 4      // distância entre os pontos (menor = mais pontos)
+const GIRO = 2.6     // o quanto o nome gira (0 = não gira)
+
+const c = document.querySelector('canvas'), x = c.getContext('2d')
+
+// Uma folha escondida, só para escrever o nome e ler os pixels
+const folha = document.createElement('canvas'); folha.width = 640; folha.height = 400
+const t = folha.getContext('2d', { willReadFrequently: true })
+
+function escrever(nome) {
+  t.clearRect(0, 0, 640, 400)
+  t.textAlign = 'center'
+  t.textBaseline = 'middle'
+  t.fillStyle = '#fff'
+  // descobre o tamanho que cabe na largura
+  t.font = 'italic 900 100px Archivo, "Arial Black", Arial, sans-serif'
+  const tamanho = Math.min(150, 56000 / t.measureText(nome).width)
+  t.font = 'italic 900 ' + tamanho + 'px Archivo, "Arial Black", Arial, sans-serif'
+  t.fillText(nome, 320, 200)
+}
+
+// Olha a folha de tantos em tantos pixels. Onde tem tinta, nasce um ponto
+function pontos(passo) {
+  const { data } = t.getImageData(0, 0, 640, 400)
+  const lista = []
+  for (let y = 0; y < 400; y += passo)
+    for (let x = 0; x < 640; x += passo)
+      if (data[(y * 640 + x) * 4 + 3] > 128)
+        lista.push([x - 320, y - 200])
+  return lista
+}
+
+// Leva um ponto do lugar dele até o centro. q: 0 = nome, 1 = orb
+function puxar(x, y, q) {
+  // quem está perto do centro vai primeiro
+  const longe = Math.hypot(x, y) / 320
+  let k = Math.min(1, Math.max(0, q * 1.8 - longe * 0.8))
+  k = k * k * (3 - 2 * k)
+  // gira enquanto é puxado
+  const g = k * GIRO, c = Math.cos(g), s = Math.sin(g);
+  [x, y] = [x * c - y * s, x * s + y * c]
+  return [x * (1 - k), y * (1 - k)]
+}
+
+function acender(lista, q) {
+  x.globalCompositeOperation = 'lighter'
+  for (const p of lista) {
+    const [a, b] = puxar(p[0], p[1], q)
+    x.fillStyle = '#8a2be22e' // luz larga
+    x.fillRect(a - 4, b - 4, 11, 11)
+    x.fillStyle = '#dcb3ff' // miolo claro
+    x.fillRect(a, b, 3, 3)
+  }
+  // o orb cresce com os pontos que chegam
+  const raio = 1 + 150 * q ** 3
+  const luz = x.createRadialGradient(0, 0, 0, 0, 0, raio)
+  luz.addColorStop(0.12, '#fff')
+  luz.addColorStop(0.4, '#b65cff')
+  luz.addColorStop(1, '#7a1fd000')
+  x.fillStyle = luz
+  x.fillRect(-raio, -raio, raio * 2, raio * 2)
+}
+
+escrever(NOME)
+const lista = pontos(PASSO)
+let q = 0, alvo = 0, antes = performance.now()
+addEventListener('pointerdown', () => { alvo = alvo ? 0 : 1 })
+
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora
+  q = alvo > q ? Math.min(alvo, q + dt / 1.8) : Math.max(alvo, q - dt / 1.8)
+  const d = devicePixelRatio; c.width = innerWidth * d; c.height = innerHeight * d
+  const escala = Math.min(c.width / 660, c.height / 420)
+  x.setTransform(escala, 0, 0, escala, c.width / 2, c.height / 2)
+  acender(lista, q)
+  requestAnimationFrame(quadro)
+}
+requestAnimationFrame(quadro)
+</script>
+</html>

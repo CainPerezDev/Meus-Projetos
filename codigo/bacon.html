@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Bacon feito de código, por DEV PEREZ</title>
+<style>body{margin:0;background:#08040f;overflow:hidden;cursor:pointer}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas></canvas>
+<script>
+// Toque na tela: nasce outra fatia de bacon. Nenhuma foto, só código.
+// Mude os números:
+const MUDA = 0.7     // o quanto a gordura engorda e afina (0 = vira bandeira)
+const ONDA = 9       // o quanto as listras ondulam
+const FIBRAS = 500   // riscos da carne
+const BALANCO = 14   // o quanto a fatia balança
+
+const tela = document.querySelector('canvas'), final = tela.getContext('2d')
+// Uma folha escondida, onde o bacon é desenhado uma vez
+const foto = document.createElement('canvas'); foto.width = 560; foto.height = 180
+let x = foto.getContext('2d'), fatiaNumero = 0
+
+// Sorteio que se repete: a mesma semente faz sempre a mesma fatia
+let semente = 7
+function sorteio() {
+  semente = (semente * 16807) % 2147483647
+  return semente / 2147483647
+}
+
+function fatia() {
+  x.fillStyle = '#842213' // carne
+  x.fillRect(0, 0, 560, 180)
+}
+
+function fibras() {
+  for (let i = 0; i < FIBRAS; i++) {
+    const escura = sorteio() > 0.5
+    x.fillStyle = escura ? '#28060255' : '#b03a1e50'
+    x.fillRect(sorteio() * 470, sorteio() * 180, 90, 2)
+  }
+}
+
+function gordura(y, grossa, cor) {
+  x.fillStyle = cor
+  for (let i = 0; i < 560; i++) {
+    const meio = y + Math.sin(i / 60 + y + fatiaNumero) * ONDA
+    // o segredo: a largura muda no caminho
+    const g = grossa * (1 + MUDA * Math.sin(i / 45 + y + fatiaNumero))
+    x.fillRect(i, meio - g / 2, 2, g)
+  }
+}
+
+function tostar() {
+  const g = x.createLinearGradient(0, 0, 0, 180)
+  g.addColorStop(0, '#280a03dd') // borda queimada
+  g.addColorStop(0.25, '#280a0300')
+  g.addColorStop(0.75, '#280a0300')
+  g.addColorStop(1, '#280a03dd')
+  x.fillStyle = g
+  x.fillRect(0, 0, 560, 180)
+}
+
+function fritar() {
+  semente = 7 + fatiaNumero
+  fatia()
+  fibras()
+  gordura(26, 26, '#d99a5f')
+  gordura(74, 15, '#cf8a50')
+  gordura(115, 28, '#e2ab70')
+  gordura(160, 14, '#c67c42')
+  tostar()
+}
+
+// Desenha a fatia em colunas finas, cada uma numa altura
+function balancar(foto, t) {
+  for (let i = 0; i < 560; i += 2) {
+    const y = Math.sin(i / 50 + t * 3) * BALANCO
+    x.drawImage(foto, i, 0, 2, 180, i, y, 2, 180)
+  }
+}
+
+fritar()
+const pincel = x
+addEventListener('pointerdown', () => { fatiaNumero++; x = pincel; fritar() })
+
+function quadro(agora) {
+  const d = devicePixelRatio; tela.width = innerWidth * d; tela.height = innerHeight * d
+  const escala = Math.min(tela.width / 620, tela.height / 260)
+  final.setTransform(escala, 0, 0, escala, tela.width / 2 - 280 * escala, tela.height / 2 - 90 * escala)
+  x = final
+  balancar(foto, agora / 1000)
+  requestAnimationFrame(quadro)
+}
+requestAnimationFrame(quadro)
+</script>
+</html>

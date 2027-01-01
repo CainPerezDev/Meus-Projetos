@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Tela quebrando, por DEV PEREZ</title>
+<style>body{margin:0;background:#08040f;overflow:hidden;cursor:pointer}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas></canvas>
+<script>
+// Toque na tela para quebrar. Toque de novo para montar.
+const PEDACOS = 60, SEMENTE = 11
+
+// Sorteio com semente: a quebra sai igual toda vez
+function sorteio(semente) {
+  let s = semente % 2147483647 || 1
+  return () => (s = (s * 16807) % 2147483647) / 2147483647
+}
+
+// Corta o pedaço no meio do caminho entre a e b, e fica com o lado do a
+function cortar(pedaco, a, b) {
+  const nx = b[0] - a[0], ny = b[1] - a[1]
+  const meio = (nx * (a[0] + b[0]) + ny * (a[1] + b[1])) / 2
+  const lado = ([x, y]) => x * nx + y * ny - meio
+  const novo = []
+  pedaco.forEach((v, i) => {
+    const w = pedaco[(i + 1) % pedaco.length]
+    const dv = lado(v), dw = lado(w)
+    if (dv <= 0) novo.push(v)
+    if (dv < 0 !== dw < 0 && dv !== dw) {
+      const t = dv / (dv - dw)
+      novo.push([v[0] + (w[0] - v[0]) * t, v[1] + (w[1] - v[1]) * t])
+    }
+  })
+  return novo
+}
+
+function fraturar(l, a, n, semente) {
+  const r = sorteio(semente)
+
+  // 1. espalha os pontos, mais juntos no centro
+  const e = () => {
+    const x = r() * 2 - 1
+    return Math.sign(x) * Math.abs(x) ** 1.25
+  }
+  const pontos = Array.from({ length: n }, () => [(e() * l) / 2, (e() * a) / 2])
+
+  // 2. começa com a tela inteira
+  const tela = [[-l / 2, -a / 2], [l / 2, -a / 2], [l / 2, a / 2], [-l / 2, a / 2]]
+
+  // 3. cada ponto corta a tela contra os outros
+  return pontos.map((p, i) => pontos.reduce((pedaco, q, j) => (i === j ? pedaco : cortar(pedaco, p, q)), tela))
+}
+
+const c = document.querySelector('canvas'), x = c.getContext('2d')
+const L = 640, A = 400, r = sorteio(77)
+const pecas = fraturar(L, A, PEDACOS, SEMENTE).filter((p) => p.length > 2).map((p) => {
+  const cx = p.reduce((t, v) => t + v[0], 0) / p.length, cy = p.reduce((t, v) => t + v[1], 0) / p.length
+  return { p, cx, cy, vx: cx * (1 + r()), vy: cy * (1 + r()), giro: (r() - 0.5) * 5 }
+})
+let q = 0, alvo = 0, antes = performance.now()
+addEventListener('pointerdown', () => { alvo = alvo ? 0 : 1 })
+
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora
+  q += (alvo - q) * (1 - Math.exp(-2.2 * dt)) // q: 0 = inteiro, 1 = quebrado
+  const d = devicePixelRatio; c.width = innerWidth * d; c.height = innerHeight * d
+  const escala = Math.min(c.width / (L * 1.15), c.height / (A * 1.15))
+  for (const k of pecas) {
+    // voa para fora, cai com a gravidade e gira
+    x.setTransform(escala, 0, 0, escala, c.width / 2, c.height / 2)
+    x.translate(k.cx + k.vx * q * 1.6, k.cy + k.vy * q * 1.6 + 380 * q * q)
+    x.rotate(k.giro * q); x.translate(-k.cx, -k.cy)
+    x.beginPath(); k.p.forEach((v) => x.lineTo(v[0], v[1])); x.closePath()
+    x.fillStyle = '#2a0f4a'; x.fill()
+    x.strokeStyle = '#c88bff'; x.lineWidth = 1.5; x.shadowColor = '#ae39f8'; x.shadowBlur = 14 * d; x.stroke(); x.shadowBlur = 0
+  }
+  requestAnimationFrame(quadro)
+}
+requestAnimationFrame(quadro)
+</script>
+</html>

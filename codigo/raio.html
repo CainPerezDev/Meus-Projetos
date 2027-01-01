@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Raio roxo, por DEV PEREZ</title>
+<style>body{margin:0;background:#08040f;overflow:hidden;cursor:crosshair;touch-action:none}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas></canvas>
+<script>
+// Toque na tela: o raio cai onde você tocou.
+// Mude os números e veja o que acontece:
+const VEZES = 5      // quantas vezes a linha é quebrada
+const TORTO = 0.22   // o quanto ela entorta (0 = linha reta)
+const GALHOS = 4     // quantos galhos saem do raio
+
+const c = document.querySelector('canvas'), x = c.getContext('2d')
+const sorte = Math.random
+
+// Pega uma linha reta, quebra no meio, entorta e repete
+function raio(de, ate, vezes, torto) {
+  let linha = [de, ate]
+  for (let v = 0; v < vezes; v++) {
+    const nova = [linha[0]]
+    for (let i = 1; i < linha.length; i++) {
+      const a = linha[i - 1], b = linha[i]
+      nova.push([
+        (a[0] + b[0]) / 2 + (sorte() - 0.5) * torto,
+        (a[1] + b[1]) / 2 + (sorte() - 0.5) * torto,
+      ], b)
+    }
+    linha = nova
+    torto *= 0.55
+  }
+  return linha
+}
+
+// Sai de um ponto qualquer do raio e anda torto para um lado
+function galho(linha, passo) {
+  let p = linha[Math.floor(sorte() * linha.length)]
+  const g = [p], dx = sorte() * 2 - 1, dy = sorte() * 2 - 1
+  for (let i = 0; i < 9; i++) {
+    p = [p[0] + (dx + sorte() - 0.5) * passo,
+         p[1] + (dy + sorte() - 0.5) * passo]
+    g.push(p)
+  }
+  return g
+}
+
+function traco(linha, cor, largura) {
+  x.strokeStyle = cor; x.lineWidth = largura
+  x.beginPath(); linha.forEach((p) => x.lineTo(p[0], p[1])); x.stroke()
+}
+
+// Um fio branco fino em cima de uma luz roxa larga
+function brilhar(linha, largura) {
+  x.globalCompositeOperation = 'lighter'
+  x.shadowColor = '#a020ff'; x.shadowBlur = largura * 6
+  traco(linha, '#7a1fd0', largura * 2)
+  x.shadowBlur = 0
+  traco(linha, '#fff', largura * 0.6)
+}
+
+const raios = []
+function cair(px, py) {
+  const w = innerWidth, h = innerHeight, tamanho = Math.hypot(w, h)
+  const linha = raio([px + (sorte() - 0.5) * w * 0.6, -10], [px, py], VEZES, tamanho * TORTO)
+  raios.push({ linha, galhos: Array.from({ length: GALHOS }, () => galho(linha, tamanho * 0.02)), t: 0 })
+}
+addEventListener('pointerdown', (e) => cair(e.clientX, e.clientY))
+
+let antes = performance.now(), espera = 0.3
+function quadro(agora) {
+  const dt = Math.min(0.05, (agora - antes) / 1000); antes = agora
+  const d = devicePixelRatio; c.width = innerWidth * d; c.height = innerHeight * d
+  x.setTransform(d, 0, 0, d, 0, 0); x.lineJoin = x.lineCap = 'round'
+  // Um raio sozinho de vez em quando. Não deixe piscar rápido: incomoda quem é sensível à luz
+  if ((espera -= dt) < 0) { cair((0.15 + sorte() * 0.7) * innerWidth, innerHeight * (0.75 + sorte() * 0.3)); espera = 1.5 + sorte() * 2 }
+  for (const r of raios) {
+    r.t += dt / 0.9 // t: 0 = nasceu, 1 = sumiu
+    const corre = Math.ceil(Math.min(1, r.t * 5) * r.linha.length)
+    x.globalAlpha = Math.max(0, 1 - r.t) * (0.75 + 0.25 * Math.sin(r.t * 46))
+    brilhar(r.linha.slice(0, corre), 5)
+    if (r.t > 0.2) r.galhos.forEach((g) => brilhar(g, 2.5))
+    x.globalAlpha = 1
+  }
+  for (let i = raios.length; i--;) if (raios[i].t >= 1) raios.splice(i, 1)
+  requestAnimationFrame(quadro)
+}
+requestAnimationFrame(quadro)
+</script>
+</html>
